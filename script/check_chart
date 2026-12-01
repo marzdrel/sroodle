@@ -32,6 +32,7 @@ fi
 smtp="$(helm template sroodle charts "${ARGS[@]}" --set smtp.address=smtp.example.test)"
 grep -q 'name: SMTP_ADDRESS' <<<"$smtp" || fail "smtp.address must set SMTP_ADDRESS"
 grep -q 'key: smtp-password' <<<"$smtp" || fail "the SMTP password must come from the secret"
+grep -q 'name: sroodle-app-secrets' <<<"$rendered" || fail "the default secret must be <release>-app-secrets"
 
 bash -n deploy.sh || fail "deploy.sh has a syntax error"
 

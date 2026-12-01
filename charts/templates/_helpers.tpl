@@ -1,5 +1,5 @@
 {{- define "sroodle.secretName" -}}
-{{- default (printf "%s-secrets" .Release.Name) .Values.secrets.existingSecret -}}
+{{- default (printf "%s-app-secrets" .Release.Name) .Values.secrets.existingSecret -}}
 {{- end -}}
 
 {{- define "base-container" -}}

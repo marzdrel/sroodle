@@ -34,7 +34,7 @@ SECRET_ARGS=(--from-file=rails-master-key=./config/master.key)
 if [[ -n "${SMTP_PASSWORD:-}" ]]; then
   SECRET_ARGS+=(--from-literal=smtp-password="${SMTP_PASSWORD}")
 fi
-kubectl create secret generic "${RELEASE}-secrets" \
+kubectl create secret generic "${RELEASE}-app-secrets" \
   --namespace "${NAMESPACE}" "${SECRET_ARGS[@]}" \
   --dry-run=client -o yaml | kubectl apply -f -
 set -x
