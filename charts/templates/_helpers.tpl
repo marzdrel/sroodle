@@ -20,6 +20,9 @@ env:
     value: {{ .Values.ingress.host | quote }}
   - name: SOLID_QUEUE_IN_PUMA
     value: "true"
+  # Rails already logs requests and skips /up; Thruster logs every probe.
+  - name: THRUSTER_LOG_REQUESTS
+    value: "false"
   {{- with .Values.smtp }}
   {{- if .address }}
   - name: SMTP_ADDRESS
