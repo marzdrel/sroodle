@@ -12,7 +12,7 @@ gem "solid_cable"
 gem "solid_cache"
 gem "solid_queue"
 gem "sqlite3", ">= 2.1"
-gem "tailwindcss-rails", "~> 4.4"
+gem "tailwindcss-rails", "~> 4.7"
 # gem "tailwindcss-ruby", "~> 4.1"
 gem "thruster", require: false
 gem "tzinfo-data", platforms: %i[windows jruby]
